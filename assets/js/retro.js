@@ -146,6 +146,7 @@
       bar.addEventListener("pointerup", up);
     });
 
+    if (id === "snake") w.classList.add("max"); // games open full screen
     if (INIT[id]) INIT[id](w);
     focus(w);
     openS();
@@ -185,6 +186,7 @@
       }
       show("Featured");
     },
+    snake: function (w) { window.playSnake(w, { beep: tone, live: function () { return !w.hidden && w.classList.contains("front"); } }); },
     web: function (w) { // a 1990s browser showing each project as an old-style HTML page
       var view = $(".page", w), url = $(".url", w), status = $(".status", w), hist = [], at = -1;
       var slug = function (i) { return P[i][1].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""); };

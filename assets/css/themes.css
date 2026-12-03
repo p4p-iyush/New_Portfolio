@@ -11,22 +11,57 @@
 
 .theme-gate {
   position: fixed; inset: 0; z-index: 5000; overflow-y: auto;
-  display: grid; place-content: center; gap: 2rem; padding: 1.5rem;
-  background: #000; color: #fff; text-align: center; font-family: var(--font-body);
+  display: grid; place-content: safe center; justify-items: center; gap: 0.9rem; padding: 2rem 1.25rem;
+  color: #fff; text-align: center; font-family: var(--font-body);
+  background: radial-gradient(45% 40% at 15% 10%, #ff2e6326, #0000), radial-gradient(45% 45% at 90% 95%, #00808040, #0000),
+    radial-gradient(#ffffff0d 1px, #0000 1.5px) 0 0 / 22px 22px, #07070c;
 }
-.tg-title { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+.tg-eyebrow { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.55; }
+.tg-title { font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.1; }
+.tg-sub { max-width: 34rem; font-size: 0.95rem; opacity: 0.7; }
+.tg-keys { font-size: 0.75rem; opacity: 0.4; }
 .tg-cards {
-  width: min(860px, 90vw); display: grid; gap: 1.25rem; justify-content: center;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+  width: min(960px, 92vw); margin-top: 1rem; display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 .tg-card {
-  all: unset; cursor: pointer; display: grid; place-content: center; gap: 0.5rem;
-  min-height: 170px; padding: 1.5rem; border-radius: 16px; color: #fff;
-  transition: translate 0.3s var(--ease-spring);
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  padding: 1rem 1rem 1.2rem; border-radius: 16px; color: #fff;
+  transition: translate 0.3s var(--ease-spring), box-shadow 0.3s;
+  animation: tg-in 0.6s var(--ease-spring) backwards;
 }
-.tg-card:is(:hover, :focus-visible) { translate: 0 -6px; outline: 2px solid #fff; outline-offset: 4px; }
+.tg-card:nth-child(2) { animation-delay: 0.1s; } .tg-card:nth-child(3) { animation-delay: 0.2s; }
+.tg-card:is(:hover, :focus-visible) { translate: 0 -8px; outline: 2px solid #fff; outline-offset: 5px; }
 .tg-card b { font-size: 1.6rem; font-weight: 400; }
 .tg-card span { font-size: 0.8rem; opacity: 0.8; font-family: var(--font-body); }
+.tg-card em { margin-top: 0.4rem; font: 600 0.75rem var(--font-body); font-style: normal; opacity: 0.55; transition: opacity 0.3s; }
+.tg-card:is(:hover, :focus-visible) em { opacity: 1; }
+@keyframes tg-in { from { opacity: 0; translate: 0 30px; } }
+
+/* mini previews of each world (pure CSS) */
+.tg-prev { position: relative; display: block; width: 100%; height: 120px; margin-bottom: 0.7rem; overflow: hidden; }
+.tg-comic .tg-prev { /* comic page: 3 panels + POW burst */
+  border: 3px solid #000; background: linear-gradient(90deg, #0000 48%, #000 48% 52%, #0000 52%), linear-gradient(#0000 55%, #000 55% 59%, #0000 59%),
+    radial-gradient(#0002 1px, #0000 1.6px) 0 0 / 6px 6px, #ffe14d;
+}
+.tg-comic .tg-prev::after {
+  content: "POW!"; position: absolute; top: 18%; left: 54%; padding: 0.3rem 0.6rem; rotate: 8deg;
+  font: 1.6rem Bangers, cursive; color: #fff; background: #ff2e63; border: 3px solid #000; text-shadow: 2px 2px 0 #000;
+  clip-path: polygon(0 20%, 15% 0, 35% 12%, 55% 0, 75% 10%, 100% 0, 92% 40%, 100% 70%, 80% 100%, 55% 88%, 30% 100%, 12% 85%, 0 100%, 6% 55%);
+}
+.tg-retro .tg-prev { /* teal desktop, one window, taskbar */
+  background: linear-gradient(#0000 calc(100% - 14px), #c0c0c0 calc(100% - 14px)), #008080; border: 2px solid; border-color: #808080 #fff #fff #808080;
+}
+.tg-retro .tg-prev::before {
+  content: ""; position: absolute; inset: 14px 22% 30px 14%; background: linear-gradient(#000080 0 12px, #c0c0c0 12px);
+  border: 2px solid; border-color: #fff #000 #000 #fff;
+}
+.tg-retro .tg-prev::after { content: "Start"; position: absolute; left: 3px; bottom: 1px; padding: 0 4px; font: 0.9rem VT323, monospace; background: #c0c0c0; border: 1px solid; border-color: #fff #000 #000 #fff; }
+.tg-classic .tg-prev { /* dark site: nav bar + 3 cards */
+  border-radius: 10px; border: 1px solid #ffffff1a;
+  background: linear-gradient(#ffffff14 0 18px, #0000 18px), linear-gradient(90deg, #0000 6%, #ffffff12 6% 30%, #0000 30% 38%, #ffffff12 38% 62%, #0000 62% 70%, #ffffff12 70% 94%, #0000 94%) 0 34px / 100% 70px no-repeat, #0b0b0b;
+}
+.tg-classic .tg-prev::after { content: ""; position: absolute; top: 6px; left: 8px; width: 34px; height: 6px; border-radius: 3px; background: #ffffff55; }
 .tg-comic {
   font-family: Bangers, cursive; letter-spacing: 1px; border: 3px solid #000; border-radius: 4px; rotate: -1.5deg;
   background: radial-gradient(rgba(255, 46, 99, 0.35) 1px, transparent 1.6px) 0 0 / 7px 7px, #1a1240;
@@ -38,8 +73,42 @@
   border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -2px -2px 0 #808080, 0 0 0 6px #008080;
 }
 .tg-retro b { font-size: 2.2rem; }
+.tg-retro em { font-family: VT323, monospace; font-size: 1rem; }
 .tg-classic { background: linear-gradient(145deg, #1e1e1e, #010101); border: 1px solid rgba(255, 255, 255, 0.1); }
-@media (max-width: 576px) { .tg-card { min-height: 110px; } }
+.tg-classic:is(:hover, :focus-visible) { box-shadow: 0 18px 40px #0008; }
+/* Snake on the picker */
+.tg-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.45; pointer-events: none; }
+.tg-play { all: unset; cursor: pointer; padding: 0.5rem 1.1rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid #60ff6066; color: #60ff60; transition: background 0.2s; }
+.tg-play:is(:hover, :focus-visible) { background: #60ff6018; }
+.tg-snake { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 0.6rem; padding: 1rem; background: #000f; --b: min(92vw, calc(100dvh - 7rem)); }
+.tg-snake .sn-bar, .tg-snake .sn-wrap { width: var(--b); }
+.tg-snake .sn-x { all: unset; cursor: pointer; padding: 0.15rem 0.6rem; border: 1px solid #60ff6066; border-radius: 6px; }
+.tg-snake .sn-x:is(:hover, :focus-visible) { background: #60ff6022; }
+@media (pointer: coarse) { .tg-snake { --b: min(92vw, calc(100dvh - 14rem)); } }
+.tg-snake .sn-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #60ff60; }
+.tg-snake .sn-wrap { position: relative; }
+.tg-snake canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; touch-action: none; border-radius: 6px; box-shadow: 0 0 0 1px #60ff6040, 0 0 30px #60ff6020; }
+.tg-snake .sn-msg { position: absolute; inset: 44% 6px auto; padding: 8px; color: #60ff60; background: #000c; font: clamp(1.2rem, 3vw, 2rem)/1.1 VT323, monospace; pointer-events: none; }
+.tg-snake .sn-pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-areas: ". u ." "l d r"; gap: 6px; justify-content: center; }
+.tg-snake .sn-pad button { height: 38px; border-radius: 8px; border: 1px solid #60ff6055; background: #60ff6012; color: #60ff60; }
+.tg-snake [data-d="0,-1"] { grid-area: u; } .tg-snake [data-d="-1,0"] { grid-area: l; } .tg-snake [data-d="0,1"] { grid-area: d; } .tg-snake [data-d="1,0"] { grid-area: r; }
+@media (pointer: fine) { .tg-snake .sn-pad { display: none; } }
+
+/* hover: each preview comes alive */
+.tg-comic .tg-prev::after { transition: scale 0.3s var(--ease-spring); }
+.tg-comic:is(:hover, :focus-visible) { rotate: 0deg; }
+.tg-comic:is(:hover, :focus-visible) .tg-prev::after { scale: 1.25; animation: tg-wiggle 0.5s ease-in-out infinite alternate; }
+@keyframes tg-wiggle { to { rotate: -6deg; } }
+.tg-retro .tg-prev::before { transition: inset 0.35s steps(4); }
+.tg-retro:is(:hover, :focus-visible) .tg-prev::before { inset: 4px 4px 18px 4px; }
+.tg-classic .tg-prev::before {
+  content: ""; position: absolute; inset: 0; translate: -110% 0; z-index: 1;
+  background: linear-gradient(100deg, #0000 30%, #ffffff22 50%, #0000 70%);
+}
+.tg-classic:is(:hover, :focus-visible) .tg-prev::before { translate: 110% 0; transition: translate 0.8s ease; }
+.tg-comic { transition: translate 0.3s var(--ease-spring), rotate 0.3s var(--ease-spring); }
+@media (max-width: 576px) { .theme-gate { gap: 0.6rem; padding: 1.25rem 1rem; } .tg-cards { gap: 1rem; margin-top: 0.4rem; } .tg-card { padding: 0.7rem 0.8rem 0.9rem; } .tg-prev { height: 58px; margin-bottom: 0.4rem; } .tg-card em, .tg-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tg-card { animation: none; transition: none; } }
 
 /* exit animations, one per theme */
 .theme-gate.out-comic { animation: gate-flip 0.6s ease-in forwards; }

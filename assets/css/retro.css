@@ -9,11 +9,11 @@ body.os { overflow: hidden; font: 13px/1.35 Tahoma, Verdana, "Segoe UI", sans-se
 .os button { font: inherit; color: inherit; cursor: pointer; }
 
 /* bevels: raised (buttons, windows) and sunken (fields) */
-.raised, .navbar button, .os .btns button, .tabs button, .start, .task, .win-ctl button, .mail button {
+.raised, .sn-pad button, .navbar button, .os .btns button, .tabs button, .start, .task, .win-ctl button, .mail button {
   background: var(--face); border: 0;
   box-shadow: inset -1px -1px var(--dk), inset 1px 1px var(--hi), inset -2px -2px var(--lo), inset 2px 2px #dfdfdf;
 }
-.os .btns button:active, .start[aria-expanded="true"], .task.on, .win-ctl button:active, .navbar button:active {
+.os .btns button:active, .start[aria-expanded="true"], .task.on, .win-ctl button:active, .navbar button:active, .sn-pad button:active {
   box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--dk), inset -2px -2px #dfdfdf, inset 2px 2px var(--lo);
 }
 .sunken, .url, .page, .status, .notepad, .mail input, .mail textarea, .files, .tree, .list, .preview, .details, .addr span {
@@ -21,7 +21,7 @@ body.os { overflow: hidden; font: 13px/1.35 Tahoma, Verdana, "Segoe UI", sans-se
 }
 
 /* ---------- boot ---------- */
-.boot { position: fixed; inset: 0; z-index: 9000; padding: 2rem; background: #000; color: #c0c0c0; font: 22px/1.25 VT323, monospace; cursor: wait; }
+.boot { position: fixed; inset: 0; z-index: 9000; padding: 2rem; background: #000; color: #c0c0c0; font: clamp(14px, 4.1vw, 22px)/1.25 VT323, monospace; cursor: wait; }
 .boot pre { font: inherit; white-space: pre-wrap; }
 .boot-bar { width: min(420px, 80vw); height: 22px; margin-top: 1rem; padding: 3px; border: 2px solid #c0c0c0; }
 .boot-bar span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--navy) 0 14px, transparent 14px 17px); transition: width 1.3s steps(14); }
@@ -84,6 +84,15 @@ fieldset + fieldset { margin-top: 8px; } legend { padding: 0 4px; }
 .menubar { display: flex; gap: 12px; padding: 0 4px; } .menubar span::first-letter { text-decoration: underline; }
 .notepad { flex: 1; min-height: 220px; padding: 6px; resize: none; font: 13px/1.4 "Courier New", monospace; color: #000; }
 /* explorer */
+/* Snake */
+.sn-bar { display: flex; justify-content: space-between; font-size: 12px; } .sn-score { font-weight: 700; }
+.sn-wrap { position: relative; align-self: center; width: min(320px, 100%); }
+.win.max .sn-wrap { width: min(100%, calc(100dvh - 150px)); } .win.max .sn-msg { font-size: 28px; }
+.sn-wrap canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; touch-action: none; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.sn-msg { position: absolute; inset: 42% 6px auto; padding: 6px; text-align: center; color: #60ff60; background: #000c; font: 20px/1.1 VT323, monospace; pointer-events: none; }
+.sn-pad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-areas: ". u ." "l d r"; gap: 4px; justify-content: center; }
+.sn-pad button { height: 34px; } .sn-pad [data-d="0,-1"] { grid-area: u; } .sn-pad [data-d="-1,0"] { grid-area: l; } .sn-pad [data-d="0,1"] { grid-area: d; } .sn-pad [data-d="1,0"] { grid-area: r; }
+@media (pointer: fine) { .sn-pad { display: none; } }
 /* 90s web browser: Times, blue links, grey bevels */
 .navbar { display: flex; align-items: center; gap: 4px; } .navbar button { width: 32px; height: 26px; font-size: 16px; line-height: 1; }
 .url { flex: 1; min-width: 0; padding: 3px 6px; font: 13px Tahoma, sans-serif; }
