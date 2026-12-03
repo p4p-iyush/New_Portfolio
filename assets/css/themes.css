@@ -1,0 +1,55 @@
+/* Theme picker ("Where do you want to go?") + the 🎨 button. Each world is its own page:
+   Comic = comic.html (comic.css), 90s Retro = retro.html (retro.css), Classic = the website. */
+
+/* =================== Theme picker =================== */
+.theme-btn {
+  width: 2.6rem; height: 2.6rem; margin-right: 0.5rem; vertical-align: middle;
+  border-radius: 50%; border: 1px solid var(--color-border); cursor: pointer;
+  background: var(--surface-button); color: #fff;
+}
+.theme-btn i { margin: 0; color: inherit; }
+
+.theme-gate {
+  position: fixed; inset: 0; z-index: 5000; overflow-y: auto;
+  display: grid; place-content: center; gap: 2rem; padding: 1.5rem;
+  background: #000; color: #fff; text-align: center; font-family: var(--font-body);
+}
+.tg-title { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+.tg-cards {
+  width: min(860px, 90vw); display: grid; gap: 1.25rem; justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+}
+.tg-card {
+  all: unset; cursor: pointer; display: grid; place-content: center; gap: 0.5rem;
+  min-height: 170px; padding: 1.5rem; border-radius: 16px; color: #fff;
+  transition: translate 0.3s var(--ease-spring);
+}
+.tg-card:is(:hover, :focus-visible) { translate: 0 -6px; outline: 2px solid #fff; outline-offset: 4px; }
+.tg-card b { font-size: 1.6rem; font-weight: 400; }
+.tg-card span { font-size: 0.8rem; opacity: 0.8; font-family: var(--font-body); }
+.tg-comic {
+  font-family: Bangers, cursive; letter-spacing: 1px; border: 3px solid #000; border-radius: 4px; rotate: -1.5deg;
+  background: radial-gradient(rgba(255, 46, 99, 0.35) 1px, transparent 1.6px) 0 0 / 7px 7px, #1a1240;
+  box-shadow: 6px 6px 0 #ff2e63;
+}
+.tg-comic b { font-size: 2rem; text-shadow: 2px 2px 0 #ff2e63, -2px -1px 0 #00e5ff; }
+.tg-retro {
+  font-family: VT323, monospace; color: #000; background: #c0c0c0; border-radius: 0;
+  border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -2px -2px 0 #808080, 0 0 0 6px #008080;
+}
+.tg-retro b { font-size: 2.2rem; }
+.tg-classic { background: linear-gradient(145deg, #1e1e1e, #010101); border: 1px solid rgba(255, 255, 255, 0.1); }
+@media (max-width: 576px) { .tg-card { min-height: 110px; } }
+
+/* exit animations, one per theme */
+.theme-gate.out-comic { animation: gate-flip 0.6s ease-in forwards; }
+.theme-gate.out-retro { animation: gate-glitch 0.5s steps(1) forwards; }
+.theme-gate.out-classic { animation: gate-fade 0.4s ease forwards; }
+@keyframes gate-flip { to { transform: perspective(900px) rotateY(-90deg); opacity: 0; } }
+@keyframes gate-glitch {
+  20% { clip-path: inset(15% 0 45% 0); translate: -10px 0; }
+  40% { clip-path: inset(55% 0 10% 0); translate: 10px 0; }
+  60% { clip-path: inset(30% 0 30% 0); translate: -6px 0; }
+  80%, 100% { clip-path: inset(50% 0 50% 0); opacity: 0; }
+}
+@keyframes gate-fade { to { opacity: 0; } }

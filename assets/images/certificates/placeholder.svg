@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" fill="#1a1a1a"/>
+  <g fill="none" stroke="#5b78f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+    <circle cx="150" cy="86" r="22"/>
+    <path d="M138 104l-8 30 20-10 20 10-8-30"/>
+  </g>
+  <text x="150" y="160" fill="#888" font-family="Poppins, Arial, sans-serif" font-size="14" text-anchor="middle">Certificate</text>
+</svg>

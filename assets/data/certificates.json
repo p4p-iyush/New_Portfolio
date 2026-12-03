@@ -1,0 +1,214 @@
+{
+  "certificates": [
+    {
+      "id": "hackerrank-js",
+      "title": "JavaScript (HackerRank)",
+      "image": "assets/images/certificates/javascript-basic.webp",
+      "issuer": "HackerRank",
+      "date": "2024",
+      "category": "programming",
+      "credentialId": "",
+      "link": "https://www.hackerrank.com/certificates"
+    },
+    {
+      "id": "hackerrank-css",
+      "title": "CSS (HackerRank)",
+      "image": "assets/images/certificates/css-basic.webp",
+      "issuer": "HackerRank",
+      "date": "2024",
+      "category": "programming",
+      "credentialId": "",
+      "link": "https://www.hackerrank.com/certificates"
+    },
+    {
+      "id": "hackerrank-python",
+      "title": "Python (HackerRank)",
+      "image": "assets/images/certificates/python-certificate.webp",
+      "issuer": "HackerRank",
+      "date": "2024",
+      "category": "programming",
+      "credentialId": "",
+      "link": "https://www.hackerrank.com/certificates"
+    },
+    {
+      "id": "hackerrank-sql-basic",
+      "title": "SQL (Basic) - HackerRank",
+      "image": "assets/images/certificates/sql-basic.webp",
+      "issuer": "HackerRank",
+      "date": "2024",
+      "category": "database",
+      "credentialId": "",
+      "link": "https://www.hackerrank.com/certificates"
+    },
+    {
+      "id": "hackerrank-sql-intermediate",
+      "title": "SQL (Intermediate) - HackerRank",
+      "image": "assets/images/certificates/sql-intermediate.webp",
+      "issuer": "HackerRank",
+      "date": "2024",
+      "category": "database",
+      "credentialId": "",
+      "link": "https://www.hackerrank.com/certificates"
+    },
+    {
+      "id": "ai-builder",
+      "title": "AI Builder Lab",
+      "image": "assets/images/certificates/hack2skill.webp",
+      "issuer": "Hack2Skill",
+      "date": "2024",
+      "category": "ai",
+      "credentialId": "",
+      "link": ""
+    },
+    {
+      "id": "python-essentials-1",
+      "title": "Python Essentials 1",
+      "image": "assets/images/certificates/python-essentials-1.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "programming",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "python-essentials-2",
+      "title": "Python Essentials 2",
+      "image": "assets/images/certificates/python-essentials-2.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "programming",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "ccna1",
+      "title": "Introduction to Networks",
+      "image": "assets/images/certificates/ccna-1.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "networking",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "ccna2",
+      "title": "Switching, Routing, and Wireless Essentials",
+      "image": "assets/images/certificates/ccna-2.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "networking",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "ccna3",
+      "title": "Enterprise Networking, Security, and Automation",
+      "image": "assets/images/certificates/ccna-3.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "networking",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "cybersecurity-intro",
+      "title": "Introduction to Cybersecurity",
+      "image": "assets/images/certificates/intro-to-cybersecurity.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "security",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "cybersecurity-essentials",
+      "title": "Cyber Security Essentials",
+      "image": "assets/images/certificates/cybersecurity-essentials.webp",
+      "issuer": "Cisco Networking Academy",
+      "date": "2024",
+      "category": "security",
+      "credentialId": "",
+      "link": "https://www.netacad.com/"
+    },
+    {
+      "id": "power-bi-fundamentals",
+      "title": "Power BI Fundamentals",
+      "image": "assets/images/certificates/power-bi.webp",
+      "issuer": "Microsoft",
+      "date": "2024",
+      "category": "data-analytics",
+      "credentialId": "",
+      "link": ""
+    },
+    {
+      "id": "sql-postgresql",
+      "title": "SQL & PostgreSQL for Beginners",
+      "image": "assets/images/certificates/sql-postgresql.webp",
+      "issuer": "Udemy",
+      "date": "2024",
+      "category": "database",
+      "credentialId": "",
+      "link": "https://www.udemy.com/course/sql-and-postgresql-for-beginners/"
+    },
+    {
+      "id": "react-js",
+      "title": "React.js Course",
+      "image": "assets/images/certificates/react-js.webp",
+      "issuer": "Scaler",
+      "date": "2024",
+      "category": "web-development",
+      "credentialId": "",
+      "link": "https://www.scaler.com/topics/course/free-react-js-course/"
+    },
+    {
+      "id": "node-js",
+      "title": "Node.js Course",
+      "image": "assets/images/certificates/node-js.webp",
+      "issuer": "Scaler",
+      "date": "2024",
+      "category": "web-development",
+      "credentialId": "",
+      "link": "https://www.scaler.com/topics/course/nodejs/"
+    },
+    {
+      "id": "javascript-beginners",
+      "title": "JavaScript for Beginners",
+      "image": "assets/images/certificates/javascript-beginners.webp",
+      "issuer": "Scaler",
+      "date": "2024",
+      "category": "programming",
+      "credentialId": "",
+      "link": "https://www.scaler.com/topics/course/javascript-beginners/"
+    },
+    {
+      "id": "html-course",
+      "title": "HTML Course",
+      "image": "assets/images/certificates/html-course.webp",
+      "issuer": "Scaler",
+      "date": "2024",
+      "category": "web-development",
+      "credentialId": "",
+      "link": "https://www.scaler.com/topics/html/"
+    },
+    {
+      "id": "css-course",
+      "title": "CSS Course",
+      "image": "assets/images/certificates/css-course.webp",
+      "issuer": "Scaler",
+      "date": "2024",
+      "category": "web-development",
+      "credentialId": "",
+      "link": "https://www.scaler.com/topics/css/"
+    },
+    {
+      "id": "deloitte-forage",
+      "title": "Deloitte Australia Technology Job Simulation",
+      "image": "assets/images/certificates/deloitte-forage.webp",
+      "issuer": "Forage",
+      "date": "Feb 2026",
+      "category": "professional",
+      "credentialId": "",
+      "link": "https://www.theforage.com/"
+    }
+  ]
+}

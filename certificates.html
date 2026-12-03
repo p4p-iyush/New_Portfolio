@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificates - Piyush Jain</title>
+    <meta name="description" content="Certificates earned by Piyush Jain — programming, web development, databases, networking and cyber security." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Certificates - Piyush Jain" />
+    <meta property="og:description" content="Certificates earned by Piyush Jain — programming, web development, databases, networking and cyber security." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="assets/images/profile/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/nav.css" />
+    <link rel="stylesheet" href="assets/css/bento.css" />
+    <link rel="stylesheet" href="assets/css/projects.css" />
+    <link rel="stylesheet" href="assets/css/sections.css" />
+    <link rel="stylesheet" href="assets/css/pages/certificates.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/themes.css" />
+  </head>
+  <body>
+    <nav id="site-nav"></nav>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/theme.js"></script>
+
+    <main class="certificates-main">
+      <div class="Self_summary">
+        <img src="assets/images/icons/section-mark.png" alt="" />
+        <h1>MY CERTIFICATIONS</h1>
+        <img src="assets/images/icons/section-mark.png" alt="" />
+      </div>
+
+      <!-- Rendered from assets/data/certificates.json by assets/js/pages/certificates.js -->
+      <div id="certificates-container"></div>
+    </main>
+
+    <!-- Certificate Modal -->
+    <div class="certificate-modal" id="certificateModal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-header">
+          <img id="modalCertImage" src="" alt="Certificate" />
+          <h2 id="modalCertTitle"></h2>
+        </div>
+        <div class="modal-body">
+          <div class="certificate-details">
+            <div class="detail-item">
+              <h4>ISSUED BY</h4>
+              <p id="modalCertIssuer"></p>
+            </div>
+            <div class="detail-item">
+              <h4>ISSUED DATE</h4>
+              <p id="modalCertDate"></p>
+            </div>
+            <div class="detail-item">
+              <h4>CATEGORY</h4>
+              <p id="modalCertCategory"></p>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <a id="modalCertDownload" href="#" download>📥 Download Certificate</a>
+            <a id="modalCertVerify" href="#" target="_blank" rel="noopener noreferrer">🔗 Verify Online</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/pages/certificates.js"></script>
+    <script src="assets/js/motion.js" defer></script>
+  </body>
+</html>

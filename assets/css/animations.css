@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Motion layer — loaded last on every page.
+
+   Everything here is gated behind `html.motion`, which assets/js/nav.js adds
+   only when the visitor has NOT asked for reduced motion. With motion off the
+   site looks exactly as designed, just static.
+
+   Motion uses the individual `translate`, `rotate` and `scale` properties so
+   that each effect composes with the others and with existing `transform`
+   hovers instead of overwriting them:
+     reveal   -> opacity, translate, filter
+     tilt     -> transform (perspective + rotateX/Y)
+     magnetic -> translate
+     press    -> scale
+     arrows   -> rotate
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Staggered entrance on load and on scroll  (assets/js/motion.js -> reveal)
+   -------------------------------------------------------------------------- */
+html.motion
+  :is(
+    .sub-section1_1,
+    .sub-marque,
+    .credentails,
+    .porfolios,
+    .box:not(.animate-fade-in-up),
+    .card,
+    .Self_summary,
+    .category-header,
+    .word_card,
+    .certificate-card,
+    .chat-section,
+    .user-profile-card,
+    .credential-right > div,
+    .skill
+  ) {
+  transition:
+    opacity 0.8s var(--ease-out) var(--reveal-delay, 0s),
+    translate 0.9s var(--ease-out) var(--reveal-delay, 0s),
+    filter 0.8s var(--ease-out) var(--reveal-delay, 0s),
+    scale 0.3s var(--ease-out),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Waiting to be revealed */
+html.motion
+  :is(
+    .sub-section1_1,
+    .sub-marque,
+    .credentails,
+    .porfolios,
+    .box:not(.animate-fade-in-up),
+    .card,
+    .Self_summary,
+    .category-header,
+    .word_card,
+    .certificate-card,
+    .chat-section,
+    .user-profile-card,
+    .credential-right > div,
+    .skill
+  ):not(.is-in) {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+}
+
+/* After the entrance has played: hovers react at their normal speed. */
+html.motion .is-in.is-settled {
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease,
+    filter 0.3s ease,
+    scale 0.3s var(--ease-out),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Safety net: if motion.js never runs, show everything after 2.5s. */
+html.motion:not(.motion-live)
+  :is(
+    .sub-section1_1,
+    .sub-marque,
+    .credentails,
+    .porfolios,
+    .box:not(.animate-fade-in-up),
+    .card,
+    .Self_summary,
+    .category-header,
+    .word_card,
+    .certificate-card,
+    .chat-section,
+    .user-profile-card,
+    .credential-right > div,
+    .skill
+  ) {
+  animation: motion-failsafe 0s 2.5s forwards;
+}
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 3D tilt with a moving light sheen  (motion.js -> tilt)
+   The rotation is eased in JS each frame, so no CSS transition on transform.
+   -------------------------------------------------------------------------- */
+html.motion .tilt {
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  will-change: transform;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.11),
+    rgba(255, 255, 255, 0.03) 35%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+html.motion .tilt.is-tilting > .tilt-glare {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. Magnetic buttons + arrow turn  (motion.js -> magnetic)
+   -------------------------------------------------------------------------- */
+html.motion .magnetic {
+  transition:
+    translate 0.6s var(--ease-spring),
+    scale 0.2s var(--ease-out),
+    transform 0.3s ease,
+    background 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+html.motion .magnetic.is-pulling {
+  transition:
+    translate 0.15s ease-out,
+    scale 0.2s var(--ease-out),
+    transform 0.3s ease,
+    background 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+html.motion .arrow-icon {
+  transition: rotate 0.5s var(--ease-spring);
+}
+html.motion a:is(:hover, :focus-visible) > .arrow-icon,
+html.motion .word_card:hover .arrow-icon,
+html.motion #send-btn:is(:hover, :focus-visible) .arrow-icon {
+  rotate: -45deg;
+}
+
+/* --------------------------------------------------------------------------
+   4. Press feedback for touch and click
+   -------------------------------------------------------------------------- */
+html.motion :is(.hamburger, .user-contact-btn) {
+  transition: scale 0.2s var(--ease-out);
+}
+html.motion
+  :is(
+    .word_card,
+    .certificate-card,
+    .talk-btn a,
+    .nav-links a,
+    a:has(> .arrow-icon),
+    .social-icon a,
+    .social-info a,
+    .hamburger,
+    .user-contact-btn,
+    #send-btn,
+    #submitBtn,
+    .expand-icon
+  ):active {
+  scale: 0.97;
+}
+
+/* --------------------------------------------------------------------------
+   5. Count-up numbers  (motion.js -> counters)
+   -------------------------------------------------------------------------- */
+[data-count] {
+  font-variant-numeric: tabular-nums;
+}

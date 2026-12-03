@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Base — reset and page defaults (shared by every page except credentials).
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  /* Poppins' default line height is ~1.5; 1.2 keeps the original proportions.
+     (Home and Contact get 1.5 from Tailwind's base styles, as before.) */
+  line-height: 1.2;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+i {
+  color: var(--color-text);
+  margin-right: 10px;
+  right: 0;
+}

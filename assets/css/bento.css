@@ -1,0 +1,446 @@
+/* ==========================================================================
+   Bento grid — the rounded dark cards of the home page.
+   Also reused by the About, Contact and Chatbot pages.
+   ========================================================================== */
+
+/* Main container */
+.main_container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 10px;
+}
+main section {
+  width: 80vw;
+  height: 40vh;
+}
+.arrow-img {
+  width: 100px;
+  height: 100px;
+  mix-blend-mode: multiply;
+}
+.icon {
+  display: flex;
+  gap: 2px;
+  align-self: flex-end;
+}
+
+/* Row 1 — hero */
+.section1 {
+  display: flex;
+  gap: 20px;
+}
+.sub-section1_1 {
+  width: 50%;
+  height: 100%;
+  padding: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+}
+.sub-section1_1 .image {
+  width: 50%;
+  height: 100%;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: 2rem 0 2rem 0;
+}
+.sub-section1_1 .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.sub-section1_1 .content-sub-1 {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.sub-section1_1 .content-sub-1 h3 {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 20px;
+}
+.sub-section1_1 .content-sub-1 h2 {
+  font-size: 2rem;
+}
+.sub-section1_1 .content-sub-1 h4 {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  margin-bottom: 20px;
+}
+.sub-section1_2 {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+
+/* Scrolling ticker (replaces the deprecated <marquee>) */
+.marquee {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee var(--marquee-duration, 45s) linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    padding-left: 0;
+    animation: none;
+  }
+  .marquee {
+    text-overflow: ellipsis;
+  }
+}
+
+.sub-details-box {
+  display: flex;
+  gap: 20px;
+}
+.credentails,
+.porfolios {
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  padding: 10px;
+}
+.image-porfolio,
+.image-credentails {
+  position: relative;
+  width: 100%;
+  display: flex;
+  padding: 7px;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
+}
+.image-credentails img,
+.image-porfolio img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.porfolios {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.image-porfolio::after {
+  content: "My Work";
+  position: absolute;
+  letter-spacing: 1px;
+  top: -14%;
+  left: 28%;
+  font-size: 25px;
+  font-weight: bolder;
+  color: var(--color-muted);
+  z-index: -1;
+}
+.image-porfolio::before {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 2%;
+  border-radius: 10px;
+  background-color: #f0f0f0;
+  bottom: 0%;
+  font-size: 25px;
+  font-weight: bolder;
+  color: var(--color-muted);
+  z-index: -1;
+}
+
+/* Row 2 */
+.section2 {
+  display: flex;
+  gap: 20px;
+  height: fit-content;
+}
+.sub-section2_1,
+.sub-section2_3 {
+  width: 25%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.sub-section2_3 {
+  gap: 2rem;
+}
+.sub-section2_2 {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  gap: 2rem;
+  flex-direction: column;
+}
+
+.social-icon {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--surface-button);
+}
+.social-icon a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.social-icon a i {
+  font-size: 3rem;
+}
+.box {
+  height: 60%;
+}
+.logo_section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+/* Keep the round arrow buttons the same size in every card. */
+.logo_section > a,
+.logo_section > .arrow-icon {
+  flex-shrink: 0;
+}
+
+.services-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.service {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+}
+.deatails-credenatild {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+.deatails-credenatild h4 {
+  font-size: 1.5rem;
+}
+
+/* Row 3 */
+.section3 {
+  display: flex;
+  gap: 20px;
+}
+.sub-section3_1 {
+  display: flex;
+  gap: 20px;
+  width: 50%;
+  justify-content: center;
+  align-items: center;
+}
+.cards {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+.card {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.card-content h3 {
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+.card-arrow {
+  margin-top: 5rem;
+}
+
+.sub-section3_2 {
+  display: flex;
+  gap: 20px;
+  width: 50%;
+  flex-direction: column;
+}
+.sub-section3_2 .star-icon {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  opacity: 0.5;
+  margin: 0;
+}
+.join_us span {
+  color: var(--color-accent);
+}
+.join_us_arrow {
+  margin-top: 2rem;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.5rem;
+}
+
+/* Shared card surface */
+.credentails,
+.porfolios,
+.sub-marque,
+.sub-section1_1,
+.box,
+.card {
+  background: var(--surface-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 20px;
+  color: var(--color-text-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .main_container {
+    gap: 1.5rem;
+  }
+  main section {
+    width: 90vw;
+  }
+  .sub-section1_1 {
+    padding: 30px;
+  }
+  .sub-section1_1 .content-sub-1 h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .section1,
+  .section2,
+  .section3 {
+    flex-direction: column;
+    height: auto;
+  }
+  .sub-section1_1,
+  .sub-section1_2,
+  .sub-section2_1,
+  .sub-section2_2,
+  .sub-section2_3,
+  .sub-section3_1,
+  .sub-section3_2 {
+    width: 100%;
+  }
+  .sub-details-box {
+    flex-direction: column;
+  }
+  .credentails,
+  .porfolios {
+    width: 100%;
+  }
+  .card-arrow {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sub-section1_1 {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .sub-section1_1 .image,
+  .sub-section1_1 .content-sub-1 {
+    width: 100%;
+  }
+  .cards {
+    flex-direction: column;
+  }
+  .social-icon a i {
+    font-size: 2.5rem;
+  }
+  .service {
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .sub-section1_1 .content-sub-1 h2 {
+    font-size: 1.5rem;
+  }
+  .sub-section1_1 .content-sub-1 h3 {
+    font-size: 0.8rem;
+  }
+  .sub-section1_1 .content-sub-1 h4 {
+    font-size: 0.6rem;
+  }
+  .social-icon {
+    gap: 10px;
+  }
+  .join_us,
+  .join_us_arrow {
+    font-size: 1.2rem;
+  }
+  .credentails,
+  .porfolios,
+  .sub-marque,
+  .sub-section1_1,
+  .box,
+  .card {
+    padding: 15px;
+    border-radius: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .sub-section1_1 .content-sub-1 h2 {
+    font-size: 1.3rem;
+  }
+  .deatails-credenatild h4 {
+    font-size: 1.2rem;
+  }
+  .card-number {
+    font-size: 1.5rem;
+  }
+  .card-content h3 {
+    font-size: 0.9rem;
+  }
+}

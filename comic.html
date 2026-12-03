@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Dev Chronicles - Piyush Jain</title>
+    <meta name="description" content="Piyush Jain's portfolio as a comic book: origin story, training, missions, super powers, adventures and trophies." />
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" type="image/png" href="assets/images/profile/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/themes.css" />
+    <link rel="stylesheet" href="assets/css/comic.css" />
+  </head>
+  <body class="cb">
+    <!-- comic drawings (inline sprite, used with <svg class="cb-art"><use href="#id"/></svg>) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="laptop" viewBox="0 0 100 80"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="16" y="6" width="68" height="48" rx="4" fill="#2b2d42"/><path d="M6 62h88l-8 12H14z" fill="#c9ced6"/><path d="M30 20l-9 10 9 10M70 20l9 10-9 10M55 16l-10 30" fill="none" stroke="#8fdcff"/></g></symbol>
+        <symbol id="phone" viewBox="0 0 60 100"><g stroke="#111" stroke-width="4"><rect x="8" y="4" width="44" height="92" rx="8" fill="#2b2d42"/><rect x="14" y="14" width="32" height="64" fill="#ffe14d"/><circle cx="30" cy="87" r="3" fill="#fff"/><path d="M20 28h20M20 40h12M20 52h20M20 64h10" stroke-width="5"/></g></symbol>
+        <symbol id="rocket" viewBox="0 0 100 100"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M40 70l10 26 10-26z" fill="#ffe14d"/><path d="M36 54L20 74l18-3zM64 54l16 20-18-3z" fill="#ff3b3b"/><path d="M50 4c18 14 22 40 14 66H36C28 44 32 18 50 4z" fill="#fff"/><circle cx="50" cy="36" r="9" fill="#8fdcff"/></g></symbol>
+        <symbol id="db" viewBox="0 0 80 100"><g stroke="#111" stroke-width="4" fill="#8fdcff"><path d="M8 18v64c0 12 64 12 64 0V18"/><ellipse cx="40" cy="18" rx="32" ry="11"/><path d="M8 40c0 12 64 12 64 0M8 61c0 12 64 12 64 0" fill="none"/></g></symbol>
+        <symbol id="trophy" viewBox="0 0 100 100"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M24 16H8c0 18 8 26 18 28M76 16h16c0 18-8 26-18 28" fill="none"/><path d="M42 60h16v16H42z" fill="#ffe14d"/><path d="M28 76h44v16H28z" fill="#ff3b3b"/><path d="M22 6h56v24c0 20-12 32-28 32S22 50 22 30z" fill="#ffe14d"/><path d="M50 16l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#fff" stroke-width="3"/></g></symbol>
+        <symbol id="cap" viewBox="0 0 100 80"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M24 34v22c0 10 52 10 52 0V34" fill="#2b2d42"/><path d="M50 6l46 20-46 20L4 26z" fill="#2b2d42"/><path d="M50 26l30 10v22" fill="none" stroke="#ffe14d"/><circle cx="80" cy="64" r="6" fill="#ffe14d"/></g></symbol>
+        <symbol id="chart" viewBox="0 0 100 90"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="4" y="4" width="92" height="82" rx="4" fill="#fff"/><path d="M18 74V52h14v22zM42 74V38h14v36zM66 74V46h14v28z" fill="#ffb3cc"/><path d="M14 40l24-16 18 10 28-20" fill="none" stroke="#ff3b3b" stroke-width="5"/></g></symbol>
+        <symbol id="cart" viewBox="0 0 100 90"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M4 10h14l14 48h48" fill="none"/><path d="M22 22h72L84 54H32z" fill="#ffe14d"/><circle cx="38" cy="74" r="8" fill="#fff"/><circle cx="74" cy="74" r="8" fill="#fff"/></g></symbol>
+        <symbol id="gem" viewBox="0 0 100 90"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><path d="M24 8h52l20 26-46 50L4 34z" fill="#ffb3cc"/><path d="M4 34h92M36 8l-8 26 22 50 22-50-8-26" fill="none"/><path d="M30 16l-4 8" stroke="#fff" stroke-width="5"/></g></symbol>
+        <symbol id="trip" viewBox="0 0 100 80"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><circle cx="76" cy="20" r="11" fill="#ffe14d"/><path d="M4 76l30-48 18 26 12-14 32 36z" fill="#8fdcff"/><path d="M26 40l8-12 8 12-8 5z" fill="#fff" stroke-width="3"/></g></symbol>
+        <symbol id="cloud" viewBox="0 0 100 70"><path d="M26 64a20 20 0 0 1-2-40 24 24 0 0 1 44-6 18 18 0 0 1 8 46z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M50 24l-12 20h12l-8 16 20-24H50l6-12z" fill="#ffe14d" stroke="#111" stroke-width="3" stroke-linejoin="round"/></symbol>
+      </defs>
+    </svg>
+    <main class="cb-book" id="book" aria-label="Comic book">
+
+      <!-- COVER -->
+      <article class="cb-page cb-cover" data-title="Cover">
+        <div class="cb-cover-bg"><img src="assets/images/comic/cover-hero.webp" alt="Piyush Jain flying over the city as a comic hero" fetchpriority="high" /></div>
+        <div class="cb-row"><span class="cb-cap">Issue #1</span><span class="cb-cap">2026</span></div>
+        <h1 class="cb-title">The Dev<br />Chronicles</h1>
+        <span class="cb-sfx" style="--rot:-14deg;top:34%;left:5%;--s:2.6em;--col:var(--y)">BOOM!</span>
+        <div class="cb-spacer"></div>
+        <h2 class="cb-name">Piyush Jain</h2>
+        <p class="cb-cap cb-mid">Software Developer · React Native · MERN</p>
+        <p class="cb-hint">Drag the page or press → to begin</p>
+      </article>
+
+      <!-- CH 1 -->
+      <article class="cb-page" data-title="Ch. 1 · Origin Story">
+        <header class="cb-head"><span>Chapter 1</span><h2>Origin Story</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-dots cb-c">
+            <span class="cb-cap">Bhopal, Madhya Pradesh, India.</span>
+            <img class="cb-photo" src="assets/images/comic/coding.webp" alt="Piyush coding at his laptop" loading="lazy" />
+          </div>
+          <div class="cb-panel">
+            <p class="cb-bubble">Hi! I'm Piyush, a Software Developer building mobile apps, responsive interfaces, admin modules and backend features.</p>
+            <p class="cb-bubble to-r">React Native and the MERN stack are my home turf.</p>
+          </div>
+          <div class="cb-panel cb-ap cb-w cb-p"><svg class="cb-art" aria-hidden="true"><use href="#laptop"/></svg>
+            <span class="cb-cap">My toolkit</span>
+            <p class="cb-bubble">UI/UX polish, API integration, OTA updates and backend indexing.</p>
+            <p class="cb-small">Trained in DSA, OOP and DBMS · hands-on with Docker, CI/CD and automated testing.</p>
+          </div>
+          <div class="cb-panel cb-w cb-y cb-center">
+            <div class="cb-shout"><span>Mission: SDE-1 / Software Engineer!</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CH 2 -->
+      <article class="cb-page" data-title="Ch. 2 · Training Arc">
+        <header class="cb-head"><span>Chapter 2</span><h2>Training Arc</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-ap cb-w"><svg class="cb-art" aria-hidden="true"><use href="#cap"/></svg>
+            <span class="cb-cap">2022 – 2026</span>
+            <h3>B.Tech · Computer Science &amp; Engineering</h3>
+            <p>Sagar Institute of Science and Technology (SISTec-R), Bhopal</p>
+          </div>
+          <div class="cb-panel cb-scene cb-span2"><img src="assets/images/comic/graduate.webp" alt="Piyush in a graduation cap holding his degree" loading="lazy" /><p class="cb-bubble">152 LeetCode problems solved so far. The training never stops!</p><span class="cb-sfx" style="--rot:-8deg;top:5%;right:5%">KRAK!</span></div>
+          <div class="cb-panel cb-p cb-dots cb-center">
+            <span class="cb-cap">Final score</span>
+            <span class="cb-big">CGPA 8.05</span>
+            <span class="cb-sfx" style="--rot:10deg;bottom:6%;right:6%;--s:1.6rem">DING!</span>
+          </div>
+          <div class="cb-panel cb-c">
+            <span class="cb-cap">Training scrolls</span>
+            <div class="cb-tags"><span>Data Structures &amp; Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Software Engineering</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 2 · Training Arc II">
+        <header class="cb-head"><span>Chapter 2</span><h2>Training Arc (cont.)</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w cb-c">
+            <span class="cb-cap">More scrolls studied</span>
+            <div class="cb-tags"><span>Web Technologies</span><span>Cloud Computing</span><span>Computer Networks</span><span>AI / ML</span></div>
+          </div>
+          <div class="cb-panel cb-scene cb-span2"><img src="assets/images/comic/p-landing.webp" alt="Piyush landing in a hero pose" loading="lazy" /><span class="cb-cap">The dojo · Carmel Convent Sr. Sec. School, Bhopal</span></div>
+          <div class="cb-panel cb-y cb-dots cb-center">
+            <span class="cb-cap">12th · CBSE · 2022</span>
+            <span class="cb-big">76%</span>
+            <span class="cb-small">PCM + Computer Science</span>
+          </div>
+          <div class="cb-panel cb-p cb-dots cb-center">
+            <span class="cb-cap">10th · CBSE · 2020</span>
+            <span class="cb-big">80%</span>
+            <span class="cb-small">First level cleared</span>
+          </div>
+          <div class="cb-panel cb-w cb-center">
+            <span class="cb-cap">Power level</span>
+            <div class="cb-row" style="width:100%;justify-content:space-around">
+              <span><b class="cb-big">15+</b><br /><span class="cb-small">projects</span></span>
+              <span><b class="cb-big">15+</b><br /><span class="cb-small">technologies</span></span>
+              <span><b class="cb-big">100+</b><br /><span class="cb-small">GitHub commits</span></span>
+            </div>
+            <span class="cb-sfx" style="--rot:-10deg;top:6%;right:5%;--s:1.6rem;--col:var(--y)">POW!</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CH 3 -->
+      <article class="cb-page" data-title="Ch. 3 · Missions I">
+        <header class="cb-head"><span>Chapter 3</span><h2>Missions</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w cb-y cb-dots">
+            <span class="cb-cap">Present · 3 months</span>
+            <h3>Software Development Intern @ Petric</h3>
+            <span class="cb-sfx" style="--rot:8deg;top:6%;right:5%;--col:var(--c)">LIVE!</span>
+          </div>
+          <div class="cb-panel">
+            <ul class="cb-list">
+              <li>Building the React Native mobile app and MERN stack products.</li>
+              <li>UI/UX improvements and landing page development.</li>
+              <li>Over-the-Air (OTA) updates for shipping app updates.</li>
+              <li>Contributed to the Uber U3 module in the admin panel.</li>
+              <li>Backend indexing for faster data retrieval and performance.</li>
+            </ul>
+          </div>
+          <div class="cb-panel cb-scene"><img src="assets/images/comic/p-rooftop.webp" alt="Piyush on a rooftop with a fist raised" loading="lazy" /><p class="cb-bubble">Updates ship over the air, straight to users.</p></div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 3 · Missions II">
+        <header class="cb-head"><span>Chapter 3</span><h2>Missions (cont.)</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w">
+            <span class="cb-cap">Jul 2025 – Oct 2025</span>
+            <h3>Software Development Intern @ HL Tech India</h3>
+            <ul class="cb-list">
+              <li>Built 20+ reusable React components.</li>
+              <li>Integrated 12 REST APIs.</li>
+              <li>15+ feature releases · 25+ pull request reviews.</li>
+              <li>Backend architecture for The Gypsy Adventures: REST APIs, admin panel, data modules.</li>
+              <li>TGA Storage: a media module that compresses and stores images and videos.</li>
+              <li>Backend integration cleared 50+ test cases with zero errors.</li>
+            </ul>
+          </div>
+          <div class="cb-panel cb-scene cb-bleed"><img src="assets/images/comic/p-running.webp" alt="Piyush running at super speed" loading="lazy" /><p class="cb-bubble">Page speed: LCP 2.8s → 1.9s, about 30% faster!</p><span class="cb-sfx" style="--rot:-10deg;top:5%;left:5%;--s:1.6em;--col:var(--y)">ZOOM!</span></div>
+          <div style="--w:2.8em" class="cb-panel cb-ap cb-c cb-dots cb-center"><svg class="cb-art" aria-hidden="true"><use href="#db"/></svg>
+            <span class="cb-cap">PostgreSQL queries</span>
+            <span class="cb-big">+30%</span>
+            <span class="cb-small">faster data retrieval</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 3 · Missions III">
+        <header class="cb-head"><span>Chapter 3</span><h2>Missions (cont.)</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w">
+            <span class="cb-cap">Nov 2024 – Dec 2024</span>
+            <h3>Software Development Intern @ BSY Consulting</h3>
+            <ul class="cb-list">
+              <li>Website development: UI components, content and user experience.</li>
+              <li>Responsive pages with HTML, CSS, JavaScript, PHP and Tailwind.</li>
+              <li>Cleaner folder structure and code organization.</li>
+            </ul>
+            <span class="cb-sfx" style="--rot:8deg;top:5%;right:4%;--s:1.4rem;--col:var(--y)">98% HAPPY CLIENT!</span>
+          </div>
+          <div class="cb-panel cb-y cb-dots">
+            <span class="cb-cap">Sep 2024 – Nov 2024</span>
+            <h3>Data Engineering Intern @ BSY Consulting</h3>
+            <ul class="cb-list">
+              <li>SQL queries and Python scripts to clean data for reporting pipelines.</li>
+              <li>ETL, data migration and validation on Azure Data Warehouse.</li>
+              <li>Quality checks for accurate MIS reports.</li>
+            </ul>
+          </div>
+          <div class="cb-panel cb-scene"><img src="assets/images/comic/p-carry.webp" alt="Piyush flying with a huge server on his shoulder" loading="lazy" /><p class="cb-bubble to-r">Data processing got 25% faster!</p><span class="cb-sfx" style="--rot:-8deg;top:5%;left:5%;--s:1.5em;--col:var(--c)">WHOOSH!</span></div>
+        </div>
+      </article>
+
+      <!-- CH 4 -->
+      <article class="cb-page" data-title="Ch. 4 · Side Quests">
+        <header class="cb-head"><span>Chapter 4</span><h2>Side Quests</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-scene cb-bleed"><img src="assets/images/comic/p-fly-fist.webp" alt="Piyush flying into action" loading="lazy" /><p class="cb-bubble">Freelance missions, live in the real world!</p></div>
+          <div class="cb-panel">
+            <span class="cb-cap">Feb 2024 – Present</span>
+            <h3>Asusual.in · E-commerce</h3>
+            <div class="cb-tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Stripe</span><span>Tailwind</span></div>
+            <ul class="cb-list"><li>Payments, cart, orders and an admin panel for inventory.</li><li>80+ Lighthouse score.</li></ul>
+            <a class="cb-btn" href="https://asusual.in" target="_blank" rel="noopener noreferrer">Visit →</a>
+            <span class="cb-sfx" style="--rot:-8deg;bottom:5%;right:5%;--s:1.3rem">500+ ORDERS!</span>
+          </div>
+          <div class="cb-panel cb-ap cb-w cb-p cb-dots"><svg class="cb-art" aria-hidden="true"><use href="#gem"/></svg>
+            <span class="cb-cap">Mar 2025 – Present</span>
+            <h3>Zenaura.in · Crystal store</h3>
+            <div class="cb-tags"><span>React</span><span>Node.js</span><span>Razorpay</span><span>Google OAuth</span><span>AWS S3</span></div>
+            <ul class="cb-list"><li>Live inventory, filters, search and wishlist.</li><li>4.8/5 client rating · 99.9% uptime.</li></ul>
+            <a class="cb-btn" href="https://zenaura.in" target="_blank" rel="noopener noreferrer">Visit →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 4 · Side Quests II">
+        <header class="cb-head"><span>Chapter 4</span><h2>Side Quests (cont.)</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-ap cb-w cb-y"><svg class="cb-art" aria-hidden="true"><use href="#trip"/></svg>
+            <span class="cb-cap">Aug 2024 – Present</span>
+            <h3>The Gypsy Adventures · Tourism</h3>
+            <div class="cb-tags"><span>React</span><span>Express</span><span>MongoDB</span><span>Razorpay</span></div>
+            <ul class="cb-list"><li>Tour and hotel booking, multi-step forms, admin dashboard.</li><li>40% less server storage · 100+ active users.</li></ul>
+            <a class="cb-btn" href="https://thegypsyadventures.com" target="_blank" rel="noopener noreferrer">Visit →</a>
+            <span class="cb-sfx" style="--rot:8deg;top:5%;right:4%;--s:1.5em;--col:var(--c)">100+ USERS!</span>
+          </div>
+          <div class="cb-panel cb-scene cb-span2"><img src="assets/images/comic/p-laugh.webp" alt="Piyush laughing" loading="lazy" /><p class="cb-bubble to-r">Real users, real payments, real deadlines. Mission accepted!</p><span class="cb-sfx" style="--rot:-8deg;top:5%;left:6%;--s:1.6em">BAM!</span></div>
+          <div class="cb-panel cb-p cb-dots cb-center"><span class="cb-big">3</span><span class="cb-small">live client websites</span></div>
+          <div class="cb-panel cb-c cb-dots cb-center"><span class="cb-big">4.8/5</span><span class="cb-small">client rating</span></div>
+        </div>
+      </article>
+
+      <!-- CH 5 -->
+      <article class="cb-page" data-title="Ch. 5 · Super Powers">
+        <header class="cb-head"><span>Chapter 5</span><h2>Super Powers</h2></header>
+        <div class="cb-grid cb-powers">
+          <div class="cb-panel cb-y"><span class="cb-cap">Languages</span><div class="cb-tags"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>SQL</span><span>Java (basic)</span></div></div>
+          <div class="cb-panel cb-c"><span class="cb-cap">Frontend</span><div class="cb-tags"><span>React.js</span><span>React Native</span><span>Next.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind</span><span>Bootstrap</span></div></div>
+          <div class="cb-panel cb-p"><span class="cb-cap">Backend</span><div class="cb-tags"><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>JWT</span><span>Socket.io</span></div></div>
+          <div class="cb-panel"><span class="cb-cap">Databases</span><div class="cb-tags"><span>MongoDB</span><span>PostgreSQL</span><span>MySQL</span><span>Supabase</span><span>Mongoose</span></div></div>
+          <div class="cb-panel cb-c"><span class="cb-cap">Tools &amp; DevOps</span><div class="cb-tags"><span>Git</span><span>GitHub</span><span>Docker</span><span>CI/CD</span><span>Postman</span><span>Vercel</span><span>Render</span></div></div>
+          <div class="cb-panel cb-y"><span class="cb-cap">Testing</span><div class="cb-tags"><span>React Native Testing Library</span></div></div>
+          <div class="cb-panel cb-w cb-p cb-dots"><span class="cb-cap">Core concepts</span><div class="cb-tags"><span>DSA</span><span>OOP</span><span>DBMS</span><span>Operating Systems</span><span>Database Design</span></div></div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 5 · Super Powers II">
+        <header class="cb-head"><span>Chapter 5</span><h2>Secret Powers: Data</h2></header>
+        <div class="cb-grid cb-powers">
+          <div class="cb-panel cb-scene cb-bleed cb-span2"><img src="assets/images/comic/p-blast.webp" alt="Piyush firing energy from his hands" loading="lazy" /><p class="cb-bubble">By day I build apps. By night I read the data!</p></div>
+          <div class="cb-panel cb-y"><span class="cb-cap">SQL</span><div class="cb-tags"><span>Joins</span><span>Subqueries</span><span>Aggregations</span><span>Data validation</span></div></div>
+          <div class="cb-panel cb-p"><span class="cb-cap">Dashboards &amp; BI</span><div class="cb-tags"><span>Power BI</span><span>DAX</span><span>Tableau</span><span>KPI tracking</span></div></div>
+          <div class="cb-panel"><span class="cb-cap">Excel</span><div class="cb-tags"><span>Pivot Tables</span><span>VLOOKUP / XLOOKUP</span><span>Power Query</span><span>Charts</span></div></div>
+          <div class="cb-panel cb-c"><span class="cb-cap">Python &amp; ETL</span><div class="cb-tags"><span>Pandas</span><span>NumPy</span><span>Data cleaning</span><span>ETL pipelines</span><span>EDA</span></div></div>
+          <div class="cb-panel cb-ap cb-w cb-y cb-dots"><svg class="cb-art" aria-hidden="true"><use href="#cloud"/></svg><span class="cb-cap">Cloud</span><div class="cb-tags"><span>AWS EC2</span><span>DynamoDB</span><span>AWS S3</span><span>Azure Data Warehouse</span><span>Flask</span></div>
+            <span class="cb-sfx" style="--rot:8deg;top:8%;right:4%;--s:1.6rem;--col:var(--c)">ZAP!</span></div>
+        </div>
+      </article>
+
+      <!-- CH 6 -->
+      <article class="cb-page" data-title="Ch. 6 · Adventures I">
+        <header class="cb-head"><span>Chapter 6</span><h2>Adventures</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w">
+            <h3>Coding-Ka-Cricket</h3>
+            <div class="cb-tags"><span>MERN</span><span>Docker</span><span>Microservices</span></div>
+            <ul class="cb-list">
+              <li>Coding platform: online compiler, MCQs, auth, REST APIs.</li>
+              <li>Docker-based microservices for features and deployment.</li>
+              <li>Built for 50+ concurrent code submissions.</li>
+            </ul>
+            <span class="cb-sfx" style="--rot:-9deg;top:5%;right:4%;--s:1.5rem">400+ PLAYERS!</span>
+          </div>
+          <div class="cb-panel cb-scene"><img src="assets/images/comic/p-punch.webp" alt="Piyush punching through explosions" loading="lazy" /><p class="cb-bubble">Bugs? Defeated in one punch!</p><span class="cb-sfx" style="--rot:-10deg;top:5%;right:6%;--s:1.7em;--col:var(--y)">POW!</span></div>
+          <div class="cb-panel cb-c cb-dots">
+            <h3>ERD Builder</h3>
+            <div class="cb-tags"><span>Next.js</span><span>React Flow</span><span>PostgreSQL</span><span>Supabase</span></div>
+            <ul class="cb-list">
+              <li>Visual database design with SQL parsing and auto relationships.</li>
+              <li>Auth, auto-save, version history and shareable links.</li>
+              <li>About 60% less manual design effort.</li>
+            </ul>
+            <span class="cb-sfx" style="--rot:8deg;top:5%;right:4%;--s:1.5rem;--col:var(--y)">98% ACCURATE!</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 6 · Adventures II">
+        <header class="cb-head"><span>Chapter 6</span><h2>Adventures (cont.)</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w cb-p">
+            <h3>Sankat Mochan Healthcare Portal</h3>
+            <div class="cb-tags"><span>MERN</span><span>Python</span><span>RAG</span></div>
+            <ul class="cb-list">
+              <li>Appointment booking, OPD management and REST APIs.</li>
+              <li>A RAG-based AI assistant that explains medical reports.</li>
+            </ul>
+            <span class="cb-sfx" style="--rot:-8deg;top:5%;right:4%;--col:var(--c)">AI!</span>
+          </div>
+          <div class="cb-panel cb-w">
+            <h3>Police MIS Dashboard</h3>
+            <div class="cb-tags"><span>PHP</span><span>MySQL</span><span>Chart.js</span></div>
+            <ul class="cb-list"><li>200+ records with evidence logging, crime analysis and maps.</li></ul>
+          </div>
+          <div class="cb-panel cb-w cb-y">
+            <h3>JPL / PPL Programming Platform</h3>
+            <div class="cb-tags"><span>React</span><span>Node.js</span><span>Monaco Editor</span></div>
+            <ul class="cb-list"><li>Live quizzes, code compilation and an AI chatbot.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 6 · Adventures III">
+        <header class="cb-head"><span>Chapter 6</span><h2>Adventures (cont.)</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-scene cb-span2"><img src="assets/images/comic/p-fly-clouds.webp" alt="Piyush flying through the clouds" loading="lazy" /><p class="cb-bubble">More adventures are waiting in my secret base…</p><a class="cb-btn" href="https://github.com/p4p-iyush" target="_blank" rel="noopener noreferrer">Open GitHub →</a><span class="cb-sfx" style="--rot:-8deg;top:5%;right:4%;--s:1.4em">KA-CHING!</span></div>
+          <div class="cb-panel cb-c"><h3>Gaming Platform</h3><div class="cb-tags"><span>React</span><span>WebSocket</span></div><p class="cb-small">Real-time multiplayer games.</p></div>
+          <div class="cb-panel cb-p"><h3>Denoise The Audio</h3><div class="cb-tags"><span>Python</span><span>SciPy</span><span>Librosa</span></div><p class="cb-small">Cleans noise from audio with signal processing.</p></div>
+          <div class="cb-panel"><h3>Code Notepad</h3><div class="cb-tags"><span>React</span><span>Prism.js</span></div><p class="cb-small">Notes with code highlighting, saved locally.</p></div>
+          <div class="cb-panel cb-y"><h3>Cloud Banking</h3><div class="cb-tags"><span>Flask</span><span>AWS EC2</span><span>DynamoDB</span></div><p class="cb-small">Secure accounts and transactions on AWS.</p></div>
+        </div>
+      </article>
+
+      <!-- CH 7 -->
+      <article class="cb-page" data-title="Ch. 7 · Data Lab">
+        <header class="cb-head"><span>Chapter 7</span><h2>The Data Lab</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-ap cb-w cb-y cb-dots"><svg class="cb-art" aria-hidden="true"><use href="#chart"/></svg>
+            <h3>Insurance KPI Dashboard</h3>
+            <div class="cb-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+            <ul class="cb-list"><li>Premiums, payouts, claim ratio and growth trends.</li></ul>
+          </div>
+          <div class="cb-panel cb-w">
+            <h3>E-commerce MIS Reports</h3>
+            <div class="cb-tags"><span>Excel</span><span>Pivot Tables</span><span>XLOOKUP</span></div>
+            <ul class="cb-list"><li>Daily and monthly reports: orders, payments, returns, revenue.</li></ul>
+          </div>
+          <div class="cb-panel cb-scene cb-bleed cb-span2"><img src="assets/images/comic/p-hologram.webp" alt="Piyush reading a holographic data screen" loading="lazy" /><p class="cb-bubble">Data talks. I listen!</p><span class="cb-sfx" style="--rot:-10deg;top:5%;right:6%;--s:1.6em;--col:var(--c)">BEEP!</span></div>
+          <div class="cb-panel cb-c">
+            <h3>Weather Data Pipeline</h3>
+            <div class="cb-tags"><span>Python</span><span>Pandas</span><span>PostgreSQL</span><span>REST API</span></div>
+            <ul class="cb-list"><li>Automated pipeline from the OpenWeatherMap API with live monitoring.</li></ul>
+          </div>
+          <div class="cb-panel cb-p">
+            <h3>Customer &amp; Sales Analysis</h3>
+            <div class="cb-tags"><span>SQL</span><span>Pandas</span><span>Power BI</span><span>EDA</span></div>
+            <ul class="cb-list"><li>Joins, KPIs and data cleaning to find customer trends.</li></ul>
+            <span class="cb-sfx" style="--rot:8deg;top:6%;right:4%;--s:1.5rem;--col:var(--y)">EUREKA!</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CH 8 -->
+      <article class="cb-page" data-title="Ch. 8 · Trophy Room">
+        <header class="cb-head"><span>Chapter 8</span><h2>Trophy Room</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-y cb-dots cb-center"><span class="cb-big">Top 5</span><span class="cb-small">SISTec Hackathon</span></div>
+          <div class="cb-panel cb-c cb-dots cb-center"><span class="cb-big">Top 3</span><span class="cb-small">JLU Hackathon · 100+ teams</span></div>
+          <div class="cb-panel cb-w">
+            <ul class="cb-list">
+              <li><a href="https://leetcode.com/u/p4p-iyush/" target="_blank" rel="noopener noreferrer">152 LeetCode problems</a> solved.</li>
+              <li>HackerRank: SQL (Basic + Intermediate), Python, JavaScript, CSS · Top 5%.</li>
+              <li>Deloitte Australia Technology Job Simulation · Forage (Feb 2026).</li>
+              <li>Cisco: Python Essentials 1 &amp; 2, CCNA 1–3, Cybersecurity.</li>
+              <li>Microsoft Power BI · Hack2Skill AI Builder Lab.</li>
+              <li>Scaler: React, Node.js, HTML, CSS · Udemy: SQL &amp; PostgreSQL.</li>
+            </ul>
+          </div>
+          <div class="cb-panel cb-scene cb-w cb-bleed"><img src="assets/images/comic/p-rooftop-dusk.webp" alt="Piyush standing on a rooftop at dusk" loading="lazy" /><div class="cb-shout"><span>Trophies collected!</span></div></div>
+        </div>
+      </article>
+
+      <article class="cb-page" data-title="Ch. 8 · Certificate Wall">
+        <header class="cb-head"><span>Chapter 8</span><h2>Certificate Wall</h2></header>
+        <div class="cb-grid">
+          <div class="cb-panel cb-w cb-shelf">
+            <img src="assets/images/certificates/javascript-basic.webp" alt="JavaScript certificate" loading="lazy" />
+            <img src="assets/images/certificates/css-basic.webp" alt="CSS certificate" loading="lazy" />
+            <img src="assets/images/certificates/python-essentials-1.webp" alt="Python Essentials 1 certificate" loading="lazy" />
+            <img src="assets/images/certificates/python-essentials-2.webp" alt="Python Essentials 2 certificate" loading="lazy" />
+            <img src="assets/images/certificates/ccna-1.webp" alt="CCNA 1 certificate" loading="lazy" />
+            <img src="assets/images/certificates/ccna-2.webp" alt="CCNA 2 certificate" loading="lazy" />
+            <img src="assets/images/certificates/ccna-3.webp" alt="CCNA 3 certificate" loading="lazy" />
+            <img src="assets/images/certificates/intro-to-cybersecurity.webp" alt="Introduction to Cybersecurity certificate" loading="lazy" />
+            <img src="assets/images/certificates/cybersecurity-essentials.webp" alt="Cybersecurity Essentials certificate" loading="lazy" />
+            <img src="assets/images/certificates/hack2skill.webp" alt="Hack2Skill AI Builder Lab certificate" loading="lazy" />
+          </div>
+          <div class="cb-panel cb-scene"><img src="assets/images/comic/p-sunset.webp" alt="Piyush flying through a blazing sky" loading="lazy" /><p class="cb-bubble">Every badge on this wall was earned!</p></div>
+          <div class="cb-panel cb-c cb-dots cb-center"><span class="cb-big">20+</span><span class="cb-small">certificates · HackerRank, Cisco, Microsoft, Scaler, Udemy, Forage</span></div>
+        </div>
+      </article>
+
+      <!-- BACK COVER -->
+      <article class="cb-page cb-back" data-title="To be continued">
+        <h1 class="cb-title">To be<br />continued…</h1>
+        <img class="cb-back-art" src="assets/images/comic/p-wink.webp" alt="Piyush winking" loading="lazy" />
+        <div class="cb-shout"><span>Join the team!</span></div>
+        <div class="cb-panel cb-contact">
+          <a href="mailto:jain4piyush@gmail.com">✉ jain4piyush@gmail.com</a>
+          <a href="tel:+919753868553">☎ +91 97538 68553</a>
+          <span>📍 Bhopal, Madhya Pradesh, India</span>
+        </div>
+        <div class="cb-row cb-links">
+          <a class="cb-btn" href="https://www.linkedin.com/in/p4piyush" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="cb-btn" href="https://github.com/p4p-iyush" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="cb-btn" href="https://leetcode.com/u/p4p-iyush/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        </div>
+      </article>
+    </main>
+
+    <nav class="cb-bar" aria-label="Comic controls">
+      <button class="cb-btn" id="cb-prev" type="button" aria-label="Previous page">◀</button>
+      <span id="cb-count" aria-live="polite">1 / 18</span>
+      <select id="cb-jump" aria-label="Jump to chapter"></select>
+      <button class="cb-btn" id="cb-next" type="button" aria-label="Next page">▶</button>
+      <button class="cb-btn cb-sound" id="cb-sound" type="button" aria-label="Page sound on" aria-pressed="true">🔊</button>
+      <span class="talk-btn"></span>
+    </nav>
+
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/comic.js" defer></script>
+  </body>
+</html>

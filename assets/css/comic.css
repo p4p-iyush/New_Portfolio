@@ -1,0 +1,223 @@
+/* Comic book (comic.html): webtoon-style pages that slide with a 3D page turn. */
+:root { --ink: #111; --paper: #fffdf6; --y: #ffe14d; --p: #ffb3cc; --c: #8fdcff; --r: #ff3b3b; --bg: #9fbfc6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body.cb {
+  display: flex; flex-direction: column; overflow: hidden; color: var(--ink);
+  font: 400 15px/1.35 "Comic Neue", "Comic Sans MS", cursive;
+  background: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1.5px) 0 0 / 6px 6px, var(--bg);
+}
+.cb a { color: inherit; }
+.cb h1, .cb h2, .cb h3, .cb-sfx, .cb-big, .cb-btn, .cb-head span { font-family: Bangers, Impact, sans-serif; font-weight: 400; letter-spacing: 1px; }
+.cb h3 { font-size: 1.3em; line-height: 1.1; }
+
+/* ---------- the book: a notebook, pages flip over the left spine ---------- */
+.cb-book {
+  --pw: min(88vw, calc((100dvh - 5.5em) * 0.72)); --left: calc(50% - var(--pw) / 2 + 8px);
+  position: relative; flex: 1; perspective: 2400px; overflow: hidden; touch-action: pan-y;
+}
+.cb-book.spread { --pw: min(46vw, calc((100dvh - 5.5rem) * 0.72)); --left: 50%; } /* open book: spine in the middle */
+.cb-book.dragging { user-select: none; cursor: grabbing; }
+.cb-book { counter-reset: page; user-select: none; }
+.cb-book img { -webkit-user-drag: none; user-select: none; }
+.cb-page.back::after { right: auto; left: 0.7em; }
+.cb-book::before { /* spiral binding */
+  content: ""; position: absolute; z-index: 999; top: 1.6em; bottom: 1.6em; left: calc(var(--left) - 11px); width: 22px;
+  background: radial-gradient(circle at 50% 50%, #ddd 3px, var(--ink) 3.5px 6px, transparent 6.5px) 0 0 / 22px 26px;
+  pointer-events: none;
+}
+/* a leaf holds a front page (and on desktop a back page) and flips over the spine */
+/* --a = turn angle (0 → -180deg). sin(--a) peaks mid-turn and drives lift, tilt and shading. */
+@property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.cb-leaf {
+  --a: 0deg; --tilt: 2.5deg; --ease: cubic-bezier(0.35, 0.1, 0.25, 1);
+  position: absolute; top: 1.2em; bottom: 1.2em; left: var(--left); width: var(--pw);
+  transform-style: preserve-3d; transform-origin: left center; cursor: grab;
+  transform: rotateY(var(--a)) rotateZ(calc(sin(var(--a)) * var(--tilt))) translateZ(calc(sin(var(--a)) * -14px));
+  transition: --a 0.95s var(--ease), visibility 0s 0.95s;
+}
+.cb-leaf.flipped { --a: -180deg; }
+.cb-leaf:not(.flipped) { transition: --a 0.95s var(--ease); }
+.cb-book:not(.spread) .cb-leaf.flipped { visibility: hidden; pointer-events: none; }
+.cb-leaf.drag { transition: none; }
+/* light & shade on both faces of the turning paper */
+.cb-leaf::before, .cb-leaf::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; backface-visibility: hidden;
+  opacity: calc(sin(var(--a)) * -1);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.08) 45%, rgba(255, 255, 255, 0.22) 80%, rgba(0, 0, 0, 0.12));
+  transform: translateZ(1px);
+}
+.cb-leaf::after { transform: rotateY(180deg) translateZ(1px); }
+/* page shadows: gutter by the spine (inset) + stack edge + a shadow the turning page throws below it */
+.cb-book .cb-page {
+  --cast: calc(sin(var(--a)) * -1);
+  box-shadow: inset 20px 0 18px -16px rgba(0, 0, 0, 0.35), 6px 6px 0 rgba(0, 0, 0, 0.3), 3px 3px 0 #fff, 4px 4px 0 var(--ink),
+    calc(var(--cast) * 40px) 0 calc(var(--cast) * 50px) rgba(0, 0, 0, calc(var(--cast) * 0.35));
+}
+.cb-book .cb-page.back { box-shadow: inset -20px 0 18px -16px rgba(0, 0, 0, 0.35), -6px 6px 0 rgba(0, 0, 0, 0.3); }
+.cb-page {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: 0.7em; padding: 0.9em 0.9em 1.6em 1.4em;
+  overflow: hidden; counter-increment: page;
+  background: var(--paper); border: 3px solid var(--ink); border-left-width: 4px;
+  backface-visibility: hidden;
+}
+.cb-page.back { transform: rotateY(180deg); padding: 0.9em 1.4em 1.6em 0.9em; border-width: 3px 4px 3px 3px; }
+@media (prefers-reduced-motion: reduce) { .cb-leaf { transition: none !important; } .cb-leaf::before, .cb-leaf::after { display: none; } }
+.cb-page::after { content: counter(page); position: absolute; right: 0.7em; bottom: 0.35em; font-weight: 700; font-size: 0.8em; }
+
+/* ---------- page parts ---------- */
+.cb-head { display: flex; align-items: baseline; gap: 0.6em; border-bottom: 3px solid var(--ink); padding-bottom: 0.3em; }
+.cb-head span { background: var(--ink); color: var(--y); padding: 0.05em 0.5em; font-size: 0.95em; }
+.cb-head h2 { font-size: 1.9em; line-height: 1; }
+.cb-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; align-content: start; }
+.cb-panel {
+  position: relative; display: flex; flex-direction: column; gap: 0.5em; min-width: 0;
+  padding: 0.7em; background: #fff; border: 2.5px solid var(--ink);
+}
+.cb-w { grid-column: 1 / -1; }
+.cb-y { background-color: var(--y); } .cb-p { background-color: var(--p); } .cb-c { background-color: var(--c); }
+.cb-dots { background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1.4px); background-size: 6px 6px; }
+.cb-center { align-items: center; justify-content: center; text-align: center; }
+.cb-row { display: flex; flex-wrap: wrap; gap: 0.5em; justify-content: space-between; }
+.cb-small { font-size: 0.8em; font-weight: 700; }
+.cb-big { font-size: 2.2em; line-height: 1; }
+.cb-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border: 2.5px solid var(--ink); }
+
+/* narration box */
+.cb-cap {
+  align-self: flex-start; width: fit-content; padding: 0.15em 0.5em;
+  background: var(--y); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  font-size: 0.72em; font-weight: 700; text-transform: uppercase;
+}
+.cb-center > .cb-cap { align-self: center; }
+
+/* speech bubble with a tail (add .to-r for a right-side tail) */
+.cb-bubble {
+  position: relative; align-self: flex-start; margin-bottom: 0.6em; padding: 0.55em 0.8em;
+  background: #fff; border: 2.5px solid var(--ink); border-radius: 1.3em; font-weight: 700; font-size: 0.9em;
+}
+.cb-bubble::before, .cb-bubble::after { content: ""; position: absolute; left: 1.3em; border-style: solid; border-color: transparent; }
+.cb-bubble::before { bottom: -14px; border-width: 14px 10px 0 0; border-top-color: var(--ink); }
+.cb-bubble::after { bottom: -9px; left: calc(1.3em + 2.5px); border-width: 9px 6px 0 0; border-top-color: #fff; }
+.cb-bubble.to-r { align-self: flex-end; }
+.cb-bubble.to-r::before { left: auto; right: 1.3em; border-width: 14px 0 0 10px; }
+.cb-bubble.to-r::after { left: auto; right: calc(1.3em + 2.5px); border-width: 9px 0 0 6px; }
+
+/* shout bubble (starburst) */
+.cb-shout { align-self: center; filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(4px 4px 0 var(--r)); }
+.cb-shout span {
+  display: grid; place-items: center; min-width: 13em; padding: 2.4em 2.2em; text-align: center;
+  background: #fff; font: 400 1.35em/1.05 Bangers, Impact, sans-serif; letter-spacing: 1px;
+  clip-path: polygon(50% 0%, 57% 17%, 69% 4%, 69% 22%, 85% 15%, 78% 31%, 96% 31%, 83% 43%, 100% 50%, 83% 57%, 96% 69%, 78% 69%, 85% 85%, 69% 78%, 69% 96%, 57% 83%, 50% 100%, 43% 83%, 31% 96%, 31% 78%, 15% 85%, 22% 69%, 4% 69%, 17% 57%, 0% 50%, 17% 43%, 4% 31%, 22% 31%, 15% 15%, 31% 22%, 31% 4%, 43% 17%);
+}
+
+/* sound effect lettering (position with inline top/right/bottom/left, --rot, --s, --col) */
+.cb-sfx {
+  position: absolute; z-index: 2; pointer-events: none; line-height: 1;
+  font-size: var(--s, 2.2em); color: var(--col, var(--r)); rotate: var(--rot, -10deg);
+  -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink);
+}
+
+.cb-tags { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.cb-tags span { padding: 0.05em 0.5em; background: #fff; border: 2px solid var(--ink); border-radius: 99px; font-size: 0.74em; font-weight: 700; }
+.cb-list { display: grid; gap: 0.3em; list-style: none; font-size: 0.85em; }
+.cb-list li { padding-left: 1.1em; text-indent: -1.1em; }
+.cb-list li::before { content: "★ "; color: var(--r); }
+.cb-shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4em; background: #3a2a1a; }
+.cb-shelf img { width: 100%; aspect-ratio: 1.4; object-fit: cover; border: 2px solid var(--ink); background: #fff; }
+.cb-btn {
+  display: inline-block; padding: 0.3em 0.9em; cursor: pointer; text-decoration: none; font-size: 1.1em;
+  color: var(--ink); background: var(--y); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.cb-btn:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--ink); }
+.cb-panel > .cb-btn { align-self: flex-start; padding: 0.15em 0.7em; font-size: 0.95em; }
+.cb-center > .cb-btn { align-self: center; }
+
+/* ---------- cover & back cover ---------- */
+.cb-cover, .cb-back {
+  justify-content: space-between; align-items: center; text-align: center;
+  background: repeating-conic-gradient(from 0deg at 50% 45%, rgba(255, 255, 255, 0.14) 0 4deg, transparent 4deg 12deg), var(--r);
+}
+.cb-cover .cb-row { width: 100%; }
+.cb-title { font-size: clamp(2.6em, 9vw, 4em); line-height: 0.9; color: var(--y); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--ink); rotate: -3deg; }
+.cb-name { font-size: 2.2em; color: #fff; -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink); }
+.cb-mid { align-self: center; }
+.cb-hint { font-weight: 700; color: #fff; }
+.cb-back { justify-content: center; gap: 1.2em; background-color: #4a6cf7; }
+.cb-contact { width: 100%; align-items: flex-start; font-weight: 700; }
+.cb-links { justify-content: center; }
+
+/* ---------- controls ---------- */
+.cb-bar { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.5rem; background: var(--ink); color: #fff; font-weight: 700; }
+.cb-bar select { max-width: 11rem; padding: 0.3rem; font: 700 0.85rem "Comic Neue", cursive; border: 2px solid var(--y); background: #222; color: #fff; }
+.cb-bar .theme-btn { margin: 0; background: var(--y); border: 2px solid #fff; color: var(--ink); }
+.cb-bar .theme-btn i::before { content: "🎨"; font-style: normal; }
+
+/* ---------- page entrance (current page only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cb-page.is-current :is(.cb-panel, .cb-shout, .cb-title) { animation: cb-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .cb-page.is-current .cb-panel:nth-child(2) { animation-delay: 0.08s; }
+  .cb-page.is-current .cb-panel:nth-child(3) { animation-delay: 0.16s; }
+  .cb-page.is-current .cb-panel:nth-child(4) { animation-delay: 0.24s; }
+  .cb-page.is-current .cb-panel:nth-child(n + 5) { animation-delay: 0.32s; }
+  .cb-page.is-current .cb-sfx { animation: cb-sfx 0.5s 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+}
+@keyframes cb-pop { from { opacity: 0; scale: 0.85; } }
+@keyframes cb-sfx { from { scale: 0; } }
+
+@media (max-width: 520px) {
+  body.cb { font-size: 14px; }
+  .cb-leaf { top: 0.8rem; bottom: 0.8rem; }
+  .cb-bar { gap: 0.3rem; padding: 0.4rem 0.3rem; }
+  .cb-bar .cb-btn { padding: 0.2rem 0.55rem; }
+  .cb-bar select { max-width: 7.5rem; }
+  .cb-bar .theme-btn { width: 2.2rem; height: 2.2rem; }
+  .cb-powers { grid-template-columns: 1fr; }
+  .cb-powers .cb-scene > img { max-height: 13em; }
+}
+
+/* ---------- comic drawings & inked photos ---------- */
+.cb-ap { --w: 4.2em; padding-right: calc(var(--w) + 1em); }
+.cb-art {
+  position: absolute; right: 0.5em; bottom: 0.5em; z-index: 1; width: var(--w); height: var(--w);
+  rotate: 6deg; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.3)); pointer-events: none;
+}
+.cb-center.cb-ap { padding-inline: calc(var(--w) + 1em); }
+.cb-center > .cb-art { bottom: 50%; translate: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cb-page.is-current .cb-art { animation: cb-sfx 0.5s 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+}
+
+/* ---------- scene panels: picture + bubble in ONE panel (like a real comic) ---------- */
+.cb-scene { display: block; padding: 0; overflow: hidden; background: var(--ink); }
+.cb-scene > img { display: block; width: 100%; height: auto; max-height: 26em; object-fit: contain; } /* original shape, never cropped */
+.cb-span2 { grid-row: span 2; }
+/* bubble sits on the art, near the bottom, tail pointing up at the speaker */
+.cb-scene > .cb-bubble { position: absolute; z-index: 2; left: 0.5em; bottom: 0.5em; max-width: 72%; margin: 0; font-size: 0.8em; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4); }
+.cb-scene > .cb-bubble.to-r { left: auto; right: 0.5em; }
+.cb-scene > .cb-bubble::before { bottom: auto; top: -14px; border-width: 0 10px 14px 0; border-color: transparent var(--ink) var(--ink) transparent; border-right-color: transparent; }
+.cb-scene > .cb-bubble::after { bottom: auto; top: -9px; border-width: 0 6px 9px 0; border-color: transparent; border-bottom-color: #fff; }
+.cb-scene > .cb-bubble.to-r::before { border-width: 0 0 14px 10px; border-color: transparent transparent var(--ink) transparent; }
+.cb-scene > .cb-bubble.to-r::after { border-width: 0 0 9px 6px; border-color: transparent transparent #fff transparent; }
+.cb-scene > .cb-bubble:has(+ .cb-btn) { bottom: 3em; }
+.cb-scene > .cb-btn { position: absolute; z-index: 2; left: 0.5em; bottom: 0.5em; }
+.cb-scene > .cb-cap { position: absolute; z-index: 2; left: 0.4em; bottom: 0.4em; max-width: 85%; }
+.cb-scene > .cb-shout { position: absolute; z-index: 2; left: 50%; bottom: 0.2em; translate: -50% 0; scale: 0.8; }
+/* bleed: no frame, the art sits straight on the page and joins the panels around it */
+.cb-bleed { border: 0; background: none; }
+.cb-back-art { width: 48%; aspect-ratio: 8 / 7; object-fit: cover; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); rotate: 2deg; }
+
+/* ---------- cover: full-page hero art, title printed on top ---------- */
+.cb-cover-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; } /* clips the zoom so it never counts as page overflow */
+.cb-cover-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.cb-cover-bg::after { /* darken top & bottom so the lettering stays readable */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), transparent 30%, transparent 58%, rgba(0, 0, 0, 0.75));
+}
+.cb-cover > :not(.cb-cover-bg, .cb-sfx) { position: relative; z-index: 1; }
+.cb-spacer { flex: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cb-page.is-current .cb-cover-bg img { animation: cb-zoom 1.4s ease-out both; }
+}
+@keyframes cb-zoom { from { scale: 1.12; } }

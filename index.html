@@ -4,45 +4,48 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Piyush Jain - Portfolio</title>
+    <meta
+      name="description"
+      content="Piyush Jain — Full Stack Developer (MERN) and Data Engineer (Python, SQL, Power BI). Projects, experience, certificates and contact."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Piyush Jain - Portfolio" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer & Data Engineer — React, Node.js, MongoDB, Python, SQL, Power BI."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="assets/images/profile/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/iconoir@latest/css/iconoir.css"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
     />
-    <script src="https://cdn.tailwindcss.com"></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
-    <!-- Keep your custom CSS for specific styles -->
-    <link rel="stylesheet" href="style.css" />
+
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/nav.css" />
+    <link rel="stylesheet" href="assets/css/bento.css" />
+    <link rel="stylesheet" href="assets/css/vendor/tailwind.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/themes.css" />
   </head>
   <body>
-    <nav>
-      <section class="logo">
-        <img src="./assests/photo.jpeg" alt="Piyush Jain" />
-      </section>
+    <nav id="site-nav"></nav>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/theme.js"></script>
 
-      <section class="nav-links">
-        <a href="./index.html"><li>Home</li></a>
-        <a href="./about-us.html"><li>About</li></a>
-        <a href="./work.html"><li>Works</li></a>
-        <a href="./Certificates.html"><li>Certificates</li></a>
-        <a href="./Contactus.html"><li>Contact</li></a>
-      </section>
-
-      <section class="talk-btn">
-        <a href="chatbot.html">CHATBOT</a>
-      </section>
-
-      <div class="hamburger">
-        <i class="fas fa-bars"></i>
-      </div>
-    </nav>
     <main class="main_container">
       <section class="section1">
         <div class="sub-section1_1">
           <div class="image">
-            <img src="./assests/photo.jpeg" alt="Piyush Jain" />
+            <img src="assets/images/profile/photo.jpeg" alt="Piyush Jain" />
           </div>
           <div class="content-sub-1">
             <div class="content-details">
@@ -53,113 +56,75 @@
               </h4>
             </div>
             <div class="icon">
-              <a href="./about-us.html">
-                <img
-                  decoding="async"
-                  src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                  alt="Star"
-                />
+              <a href="about.html" aria-label="About me">
+                <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
               </a>
             </div>
           </div>
         </div>
         <div class="sub-section1_2">
           <div class="sub-marque">
-            <marquee behavior="scroll" direction="left">
-              B.Tech CS Student (2022-2026) | Full Stack Developer - MERN Stack | Data Engineer - Python, SQL, Power BI | SDE Intern @ HL Tech India & BSY Consulting | Built The Gypsy Adventures, Asusual.in, Healthcare Portal | 50+ test cases cleared | 30% performance improvement | Let's build something amazing together!
-            </marquee>
+            <div class="marquee">
+              <span class="marquee__track">
+                B.Tech CS Student (2022-2026) | Full Stack Developer - MERN Stack | Data Engineer - Python, SQL, Power BI | SDE Intern @ HL Tech India & BSY Consulting | Built The Gypsy Adventures, Asusual.in, Healthcare Portal | 50+ test cases cleared | 30% performance improvement | Let's build something amazing together!
+              </span>
+            </div>
           </div>
 
           <div class="sub-details-box">
             <div class="credentails">
               <div class="image-credentails">
-                <img
-                  src="https://www.nicepng.com/png/full/433-4335396_rain-png.png"
-                  alt
-                />
+                <img src="assets/images/home/signature.webp" alt="" />
               </div>
               <div class="logo_section">
                 <div class="deatails-credenatild">
                   <h6>MORE ABOUT ME</h6>
                   <h4>CREDENTIALS</h4>
                 </div>
-                <a href="./credential.html">
-                  <img
-                    decoding="async"
-                    src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                    alt="Star"
-                  />
+                <a href="credentials.html" aria-label="Credentials">
+                  <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
                 </a>
               </div>
             </div>
             <div class="porfolios">
               <div class="image-porfolio">
-                <img
-                  src="https://colorlib.com/wp/wp-content/uploads/sites/2/free-directory-website-template.jpg"
-                  alt
-                />
+                <img src="assets/images/home/portfolio-preview.webp" alt="" />
               </div>
               <div class="logo_section">
                 <div class="details-porfolio">
                   <h6>SHOWCASE</h6>
                   <h4>PORTFOLIOS</h4>
                 </div>
-                <a href="./work.html">
-                  <img
-                    decoding="async"
-                    src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                    alt="Star"
-                  />
+                <a href="work.html" aria-label="Portfolio">
+                  <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
                 </a>
               </div>
             </div>
           </div>
         </div>
       </section>
+
       <section class="section2">
         <div class="sub-section2_1 box">
           <div class="image-credentails resume_img">
-            <img
-              src="https://png.pngtree.com/png-vector/20220819/ourmid/pngtree-cv-cv-recruitment-sign-vector-png-image_33342870.png"
-              alt
-            />
+            <img src="assets/images/icons/cv.svg" alt="" />
           </div>
           <div class="logo_section">
             <div class="deatails-credenatild">
               <h6>CERTIFICATES &</h6>
               <h4>ACHIEVEMENTS</h4>
             </div>
-            <a href="./Certificates.html">
-              <img
-                decoding="async"
-                src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                alt="Star"
-              />
+            <a href="certificates.html" aria-label="Certificates">
+              <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
             </a>
           </div>
         </div>
         <div class="sub-section2_2 box">
           <div class="services-icons">
-            <!-- MERN Stack -->
-            <div class="service">
-              <i class="fa-brands fa-react"></i>
-              <!-- React -->
-            </div>
-            <!-- Node.js -->
-            <div class="service">
-              <i class="fa-brands fa-node-js"></i>
-              <!-- Node.js -->
-            </div>
-            <!-- Python -->
-            <div class="service">
-              <i class="fa-brands fa-python"></i>
-              <!-- Python -->
-            </div>
-            <!-- SQL Database -->
-            <div class="service">
-              <i class="fa-solid fa-database"></i>
-              <!-- Database -->
-            </div>
+            <div class="service"><i class="fa-brands fa-react" title="React"></i></div>
+            <div class="service"><i class="fa-brands fa-node-js" title="Node.js"></i></div>
+            <div class="service"><i class="fa-brands fa-python" title="Python"></i></div>
+            <div class="service"><i class="fa-solid fa-database" title="SQL"></i></div>
           </div>
 
           <div class="logo_section">
@@ -167,27 +132,23 @@
               <h6>FEATURED</h6>
               <h4>PROJECTS</h4>
             </div>
-            <a href="./work.html">
-              <img
-                decoding="async"
-                src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                alt="Star"
-              />
+            <a href="work.html" aria-label="Projects">
+              <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
             </a>
           </div>
         </div>
         <div class="sub-section2_3 box">
           <div class="social-icon">
-            <a href="https://www.instagram.com/p4p.iyush/" target="_blank">
+            <a href="https://www.instagram.com/p4p.iyush/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i class="fa-brands fa-instagram"></i>
             </a>
-            <a href="https://github.com/jain4piyush" target="_blank">
+            <a href="https://github.com/p4p-iyush" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://www.linkedin.com/in/piyush-jain-4b7304251/" target="_blank">
+            <a href="https://www.linkedin.com/in/p4piyush" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin-in"></i>
             </a>
-            <a href="https://www.hackerrank.com/jain4piyush" target="_blank">
+            <a href="https://www.hackerrank.com/jain4piyush" target="_blank" rel="noopener noreferrer" aria-label="HackerRank">
               <i class="fa-brands fa-hackerrank"></i>
             </a>
           </div>
@@ -196,16 +157,13 @@
               <h6>STAY WITH ME</h6>
               <h4>PROFILES</h4>
             </div>
-            <a href="./Contactus.html">
-              <img
-                decoding="async"
-                src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                alt="Star"
-              />
+            <a href="contact.html" aria-label="Contact">
+              <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
             </a>
           </div>
         </div>
       </section>
+
       <section class="section3">
         <div class="sub-section3_1 box">
           <div class="cards">
@@ -214,19 +172,19 @@
               <div class="card-content">
                 <h3>Years</h3>
                 <h3>Experience</h3>
-             <p class="text-[9px] text-center text-gray-400">Full Stack + Data Engineering</p>
+                <p class="text-[9px] text-center text-gray-400">Full Stack + Data Engineering</p>
               </div>
             </div>
             <div class="card">
-              <div class="card-number">15+</div>
+              <div class="card-number" data-count>15+</div>
               <div class="card-content">
                 <h3>Projects</h3>
                 <h3>Completed</h3>
-               <p class="text-[9px] text-center text-gray-400">Web Apps + Data Dashboards</p>
+                <p class="text-[9px] text-center text-gray-400">Web Apps + Data Dashboards</p>
               </div>
             </div>
             <div class="card">
-              <div class="card-number">15+</div>
+              <div class="card-number" data-count>15+</div>
               <div class="card-content">
                 <h3>Technologies</h3>
                 <h3>Understanding</h3>
@@ -236,21 +194,12 @@
           </div>
 
           <div class="logo_section card-arrow">
-            <img
-              decoding="async"
-              src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-              alt="Star"
-            />
+            <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
           </div>
         </div>
 
         <div class="sub-section3_2 box">
-          <img
-            decoding="async"
-            src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon2.png"
-            alt="Star"
-            class="star-icon"
-          />
+          <img decoding="async" src="assets/images/icons/star.svg" alt="" class="star-icon" width="37" height="76" />
           <div class="join_us_arrow">
             <div class="join_us">
               <h1>Let's</h1>
@@ -258,18 +207,16 @@
               <p class="text-sm text-gray-400 mt-2">jain4piyush@gmail.com</p>
             </div>
             <div class="logo_section card-arrow">
-              <a href="./Contactus.html">
-                <img
-                  decoding="async"
-                  src="https://wpriverthemes.com/gridx/wp-content/themes/gridx/assets/images/icon.svg"
-                  alt="Star"
-                />
+              <a href="contact.html" aria-label="Contact">
+                <img class="arrow-icon" decoding="async" src="assets/images/icons/arrow.svg" alt="" width="46" height="42" />
               </a>
             </div>
-          </div>  
+          </div>
         </div>
       </section>
     </main>
-    <script src="./script.js"></script>
+
+    <script src="assets/js/pages/home.js"></script>
+    <script src="assets/js/motion.js" defer></script>
   </body>
 </html>
